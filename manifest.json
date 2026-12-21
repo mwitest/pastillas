@@ -1,25 +1,24 @@
-{
-  "id": "/pastillas/",
-  "name": "Pastillas",
-  "short_name": "Pastillas",
-  "start_url": "/pastillas/index.html",
-  "scope": "/pastillas/",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#1e293b",
-  "icons": [
-    {
-      "src": "/pastillas/icono.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pastillas/icono.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+const CACHE_NAME = 'pastillas-v4';
+const ARCHIVOS = ['./', './index.html', './manifest.json', './icono.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ARCHIVOS))
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then((respuesta) => {
+      return respuesta || fetch(e.request);
+    })
+  );
+});
