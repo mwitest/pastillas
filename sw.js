@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'pastillas-v6';
+const CACHE_NAME = 'pastillas-v7';
 const ARCHIVOS = ['./', './index.html', './manifest.json', './icono.png'];
 
 self.addEventListener('install', (e) => {
