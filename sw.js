@@ -1,7 +1,8 @@
-const CACHE_NAME = 'pastillas-v1';
-const ARCHIVOS = ['./', './index.html'];
+const CACHE_NAME = 'pastillas-v3';
+const ARCHIVOS = ['./', './index.html', './manifest.json', './icono.png'];
 
 self.addEventListener('install', (e) => {
+  self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ARCHIVOS))
   );
