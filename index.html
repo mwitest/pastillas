@@ -135,11 +135,9 @@
   </footer>
 
   <script>
-    // Mostrar la fecha actual en español
     const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long' };
     document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-ES', opcionesFecha);
 
-    // Cargar estado guardado al abrir la app
     function cargarEstado() {
       const manana = localStorage.getItem('pastilla_manana') === 'true';
       const noche = localStorage.getItem('pastilla_noche') === 'true';
@@ -148,7 +146,6 @@
       document.getElementById('btn-noche').classList.toggle('marcado', noche);
     }
 
-    // Marcar o desmarcar al tocar
     function alternar(momento) {
       const clave = 'pastilla_' + momento;
       const estadoActual = localStorage.getItem(clave) === 'true';
@@ -156,7 +153,6 @@
       cargarEstado();
     }
 
-    // Limpiar ambos checks
     function resetear() {
       localStorage.setItem('pastilla_manana', 'false');
       localStorage.setItem('pastilla_noche', 'false');
@@ -164,7 +160,11 @@
     }
 
     cargarEstado();
+
+    // Activar modo sin internet
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
   </script>
 </body>
 </html>
-
