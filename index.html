@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pastillas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100dvh;
+      padding: 24px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .fecha {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: capitalize;
+    }
+
+    .controles {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .boton-toma {
+      background-color: #1e293b;
+      border: 3px solid #334155;
+      border-radius: 20px;
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .boton-toma:active {
+      transform: scale(0.98);
+    }
+
+    .boton-toma.marcado {
+      background-color: #064e3b;
+      border-color: #10b981;
+    }
+
+    .texto-toma {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .check-circulo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .boton-toma.marcado .check-circulo {
+      background-color: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .boton-reset {
+      background-color: transparent;
+      border: 2px solid #475569;
+      color: #94a3b8;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .boton-reset:active {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div id="fecha-hoy" class="fecha"></div>
+  </header>
+
+  <main class="controles">
+    <div id="btn-manana" class="boton-toma" onclick="alternar('manana')">
+      <span class="texto-toma">☀️ Mañana</span>
+      <div class="check-circulo">✓</div>
+    </div>
+
+    <div id="btn-noche" class="boton-toma" onclick="alternar('noche')">
+      <span class="texto-toma">🌙 Noche</span>
+      <div class="check-circulo">✓</div>
+    </div>
+  </main>
+
+  <footer>
+    <button class="boton-reset" onclick="resetear()">Resetear</button>
+  </footer>
+
+  <script>
+    // Mostrar la fecha actual en español
+    const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long' };
+    document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-ES', opcionesFecha);
+
+    // Cargar estado guardado al abrir la app
+    function cargarEstado() {
+      const manana = localStorage.getItem('pastilla_manana') === 'true';
+      const noche = localStorage.getItem('pastilla_noche') === 'true';
+
+      document.getElementById('btn-manana').classList.toggle('marcado', manana);
+      document.getElementById('btn-noche').classList.toggle('marcado', noche);
+    }
+
+    // Marcar o desmarcar al tocar
+    function alternar(momento) {
+      const clave = 'pastilla_' + momento;
+      const estadoActual = localStorage.getItem(clave) === 'true';
+      localStorage.setItem(clave, !estadoActual);
+      cargarEstado();
+    }
+
+    // Limpiar ambos checks
+    function resetear() {
+      localStorage.setItem('pastilla_manana', 'false');
+      localStorage.setItem('pastilla_noche', 'false');
+      cargarEstado();
+    }
+
+    cargarEstado();
+  </script>
+</body>
+</html>
+
